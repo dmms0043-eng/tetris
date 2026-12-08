@@ -1,0 +1,13 @@
+{
+  "name": "augment-tetris",
+  "version": "1.0.0",
+  "description": "증강 테트리스 - 1:1 실시간 대전 (의존성 없음)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
