@@ -529,9 +529,8 @@ function lockPiece() {
   // 줄 삭제
   let n = 0;
   for (let r = ROWS - 1; r >= 0; r--) {
-    if (G.board[r].every(v => v)) { G.board.splice(r, 1); n++; r++; }
+    if (G.board[r].every(v => v)) { G.board.splice(r, 1); G.board.unshift(emptyRow()); n++; r++; }
   }
-  for (let i = 0; i < n; i++) G.board.unshift(emptyRow());
   G.pieces++;
 
   let attack = 0;
@@ -906,6 +905,10 @@ function toast(txt, color) {
  * ===================================================================== */
 let last = performance.now();
 function frame(now) {
+  try { step(now); } catch (e) { console.error(e); }   // 한 번의 오류로 게임 루프가 멈추지 않게
+  requestAnimationFrame(frame);
+}
+function step(now) {
   const dt = Math.min(now - last, 50); last = now;
 
   // 대전 카운트다운
@@ -938,7 +941,6 @@ function frame(now) {
 
   drawBoard(); drawSide();
   if (now - lastUi > 100) { lastUi = now; updateHud(); }
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
